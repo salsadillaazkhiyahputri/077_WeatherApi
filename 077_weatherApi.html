@@ -67,7 +67,7 @@
 </style>
 </head>
 <body>
-    
+
 <h2>INFO CUACA</h2>
 
 <input type="text" id="lokasiInput" placeholder="Masukkan nama kota...">
@@ -81,3 +81,12 @@
     <p><b>Longitude:</b> <span id="lon">-</span></p>
     <p><b>Latitude:</b> <span id="lat">-</span></p>
 </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+$("#getWeather").click(function(){
+    const kota = $("#lokasiInput").val();
+    if(!kota){ alert("Masukkan nama kota!"); return; }
+
+    const apiKey = "e33617aac48c4e30a5762043250610"; // Bisa diganti API key pribadi
+    const url = "https://api.weatherapi.com/v1/current.json?key=e9ddab3ae08e4b7187811255250610&q=" + kota + "&aqi=no";
