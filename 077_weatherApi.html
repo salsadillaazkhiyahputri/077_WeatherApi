@@ -90,3 +90,22 @@ $("#getWeather").click(function(){
 
     const apiKey = "e33617aac48c4e30a5762043250610"; // Bisa diganti API key pribadi
     const url = "https://api.weatherapi.com/v1/current.json?key=e9ddab3ae08e4b7187811255250610&q=" + kota + "&aqi=no";
+ $.ajax({
+        url: url,
+        method: 'GET',
+        success: function(data){
+            $("#negara").text(data.location.country);
+            $("#provinsi").text(data.location.region);
+            $("#kecamatan").text(data.location.name);
+            $("#suhu").text(data.current.temp_c);
+            $("#lon").text(data.location.lon);
+            $("#lat").text(data.location.lat);
+        },
+        error: function(){
+            alert("Gagal mengambil data. Coba lokasi lain atau cek API key!");
+        }
+    });
+});
+</script
+</body>
+</html>
